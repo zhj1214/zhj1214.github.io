@@ -4,29 +4,19 @@ globs: zhj1214.github.io/**
 alwaysApply: true
 ---
 
-# 🔷 zhj1214.github.io 核心规则 (Bento Grid 个人主页)
+# zhj1214.github.io 核心规则
 
 ## 1. 项目概览
-本项目是用户的个人主页门户，采用现代 Bento Grid (盒饭流) 设计风格展示 10 年全栈开发经验。
+本项目为纯静态个人实战名片与 3D 立体书个人经历站，部署于 GitHub Pages。
 
 | 属性 | 内容 |
 |:---|:---|
-| **技术栈** | Vue 3.5+ + Vite 6 + Pinia + Axios + Tailwind CSS |
-| **设计风格** | Bento Grid / Minimalist / Responsive |
-| **数据源** | 对接 prism-server (appCode: brand) |
+| **技术栈** | Vue 3.5 + Vite 6 + TypeScript + Vue Router + Tailwind CSS 3.4 |
+| **设计风格** | 现代极简 Bento Grid + 精装画册风 3D 立体翻页书 |
+| **数据源** | 纯本地静态数据（`src/data/profile.ts`、`src/data/experienceBook.ts`），严禁首屏强依赖冷启动后端 |
 
 ## 2. 核心开发约束
-- ✅ 强制使用 **Vite 6** 进行开发与构建。
-- ✅ 强制使用 **Vue 3 Composition API** (<script setup lang="ts">)。
-- ✅ 使用 **Tailwind CSS** 处理所有样式，严禁在组件中编写大量原生 CSS。
-- ✅ 代码注释、日志输出必须使用 **中文**。
-
-## 3. 目录结构说明
-- `/src/api`: Axios 封装与接口定义
-- `/src/components`: Bento 功能块组件
-- `/src/pages`: 核心页面布局
-- `/src/assets`: 全局样式 (Tailwind 入口)
-
-## 4. API 调用规范
-- 所有请求通过 `@/api/http.ts` 的 axios 实例发出。
-- 必须携带 `x-app-code: brand` 请求头。
+- 强制使用 Vue 3 Composition API（`<script setup lang="ts">`）。
+- 优先使用 Tailwind CSS，3D 立体书等少量动效使用局部 scoped CSS。
+- 代码注释与 git commit 信息统一使用中文。
+- 公开仓库严禁写入雇主/公司名、内部域名、明文微信号或手机号。

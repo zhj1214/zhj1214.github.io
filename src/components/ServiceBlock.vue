@@ -1,42 +1,49 @@
 <script setup lang="ts">
-import { Zap } from "lucide-vue-next";
+import { CheckCircle2, Compass } from 'lucide-vue-next'
+import type { ConsultingTopic } from '@/data/profile'
 
 defineProps<{
-  services: any[];
-}>();
+  topics: ConsultingTopic[]
+}>()
 </script>
 
 <template>
-  <div class="h-full flex flex-col">
-    <h2 class="text-lg font-bold mb-4">提供服务</h2>
-    <div class="space-y-3">
-      <div
-        v-for="service in services"
-        :key="service.id"
-        class="flex items-center p-3 bg-blue-50/50 rounded-xl"
-      >
-        <span class="text-xl mr-3">{{ service.icon || "🛠️" }}</span>
-        <div class="flex-1">
-          <div class="text-sm font-bold text-gray-900">{{ service.title }}</div>
-          <div
-            class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold"
-          >
-            {{ service.priceRange || "按需报价" }}
-          </div>
-        </div>
-        <Zap class="w-4 h-4 text-blue-400" />
+  <div class="h-full flex flex-col justify-between">
+    <div class="flex items-center justify-between gap-2 mb-4">
+      <div class="inline-flex items-center gap-2">
+        <span
+          class="w-7 h-7 rounded-lg bg-zinc-100 text-zinc-700 flex items-center justify-center"
+        >
+          <Compass class="w-4 h-4" />
+        </span>
+        <h2 class="text-base font-bold text-zinc-900">可聊方向</h2>
       </div>
+      <span class="text-xs text-zinc-400">轻量专业咨询</span>
+    </div>
 
-      <!-- Fallback -->
-      <template v-if="!services?.length">
-        <div class="flex items-center p-3 bg-blue-50/50 rounded-xl">
-          <span class="text-xl mr-3">🚀</span>
-          <div class="flex-1">
-            <div class="text-sm font-bold text-gray-900">MVP 交付</div>
-            <div class="text-[10px] text-gray-500">按需报价</div>
-          </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+      <div
+        v-for="topic in topics"
+        :key="topic.id"
+        class="p-4 rounded-2xl bg-[#FAF8F5] border border-zinc-200/70 flex flex-col justify-between"
+      >
+        <div>
+          <h3 class="text-sm font-bold text-zinc-900">{{ topic.title }}</h3>
+          <p class="text-xs text-amber-700 font-medium mt-0.5 mb-3">
+            {{ topic.subtitle }}
+          </p>
         </div>
-      </template>
+        <ul class="space-y-2">
+          <li
+            v-for="point in topic.points"
+            :key="point"
+            class="flex items-start gap-2 text-xs text-zinc-600 leading-relaxed"
+          >
+            <CheckCircle2 class="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
+            <span>{{ point }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>

@@ -1,49 +1,95 @@
 <script setup lang="ts">
-import { Github, Mail, MessageSquare } from 'lucide-vue-next'
+import { ArrowDownRight, Github, Mail, MapPin } from 'lucide-vue-next'
+import SunflowerEmblem from './SunflowerEmblem.vue'
+import type { ProfileData } from '@/data/profile'
 
 defineProps<{
-  profile: any
+  profile: ProfileData
+}>()
+
+defineEmits<{
+  'scroll-to-inquiry': []
 }>()
 </script>
 
 <template>
-  <div class="h-full flex flex-col justify-between">
-    <div class="flex items-center space-x-4 mb-6">
-      <img
-        :src="profile?.avatar || 'https://via.placeholder.com/150'"
-        class="w-20 h-20 rounded-2xl object-cover shadow-sm border-2 border-white"
-      />
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-gray-900">{{ profile?.name || 'Sunflower' }}</h1>
-        <p class="text-sm text-blue-600 font-medium">{{ profile?.title || '10年全栈专家' }}</p>
+  <div class="h-full flex flex-col justify-between gap-6">
+    <div>
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div class="flex items-center gap-4">
+          <SunflowerEmblem :size="60" class="rounded-2xl shadow-sm" />
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-2xl font-bold tracking-tight text-zinc-900">
+                {{ profile.name }}
+              </h1>
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                {{ profile.availability }}
+              </span>
+            </div>
+            <p class="text-sm text-amber-700 font-semibold mt-1">
+              {{ profile.tagline }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-zinc-600 text-[15px] leading-relaxed mb-5">
+        {{ profile.bio }}
+      </p>
+
+      <div class="flex flex-wrap gap-2" aria-label="核心技术栈">
+        <span
+          v-for="skill in profile.skills"
+          :key="skill"
+          class="px-3 py-1 bg-zinc-100 text-zinc-800 text-xs font-medium rounded-full border border-zinc-200/70"
+        >
+          {{ skill }}
+        </span>
       </div>
     </div>
 
-    <p class="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">
-      {{ profile?.bio || '助力初创团队用最快、最省钱的方式把 AI 想法落地。' }}
-    </p>
+    <div
+      class="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2">
+        <a
+          :href="profile.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="访问 Sunflower 的 GitHub 主页"
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 text-xs font-medium rounded-xl transition-colors"
+        >
+          <Github class="w-4 h-4" />
+          <span>GitHub</span>
+        </a>
+        <a
+          v-if="profile.email"
+          :href="'mailto:' + profile.email"
+          aria-label="通过邮件联系 Sunflower"
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 text-xs font-medium rounded-xl transition-colors"
+        >
+          <Mail class="w-4 h-4" />
+          <span>邮件联系</span>
+        </a>
+        <span
+          class="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-400 ml-1"
+        >
+          <MapPin class="w-3.5 h-3.5" />
+          {{ profile.location }}
+        </span>
+      </div>
 
-    <div class="flex flex-wrap gap-2 mb-6">
-      <span
-        v-for="skill in profile?.skills?.slice(0, 5)"
-        :key="skill"
-        class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-semibold rounded-full"
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold rounded-xl transition-colors"
+        @click="$emit('scroll-to-inquiry')"
       >
-        {{ skill }}
-      </span>
-    </div>
-
-    <div class="flex items-center space-x-4">
-      <a :href="profile?.socialLinks?.github" target="_blank" class="p-2 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors">
-        <Github class="w-5 h-5 text-gray-700" />
-      </a>
-      <a :href="'mailto:' + profile?.socialLinks?.email" class="p-2 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors">
-        <Mail class="w-5 h-5 text-gray-700" />
-      </a>
-      <div class="flex-1"></div>
-      <button @click="$emit('scroll-to-inquiry')" class="px-4 py-2 bg-black text-white text-sm font-bold rounded-xl hover:bg-gray-800 transition-colors flex items-center">
-        <MessageSquare class="w-4 h-4 mr-2" />
-        咨询我
+        <span>发起交流</span>
+        <ArrowDownRight class="w-4 h-4" />
       </button>
     </div>
   </div>

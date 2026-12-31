@@ -5,7 +5,7 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="['bento-card overflow-hidden', $props.class]">
+  <section :class="['bento-card overflow-hidden', $props.class]">
     <slot />
-  </div>
+  </section>
 </template>

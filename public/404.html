@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Sunflower</title>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/^\/+/, '');
+        var target = path ? '/#/' + path : '/';
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,77 +1,47 @@
 <script setup lang="ts">
-import { Send } from "lucide-vue-next";
-import { reactive, ref } from "vue";
-import { submitInquiry } from "@/api/brand";
+import { Github, Sparkles } from 'lucide-vue-next'
+import type { ProfileData } from '@/data/profile'
 
-const form = reactive({
-  name: "",
-  contact: "",
-  content: "",
-});
-
-const loading = ref(false);
-const success = ref(false);
-
-const handleSubmit = async () => {
-  if (!form.name || !form.contact || !form.content) {
-    alert("请填写完整信息");
-    return;
-  }
-
-  try {
-    loading.value = true;
-    await submitInquiry(form);
-    success.value = true;
-    form.name = "";
-    form.contact = "";
-    form.content = "";
-    setTimeout(() => (success.value = false), 3000);
-  } catch (err) {
-    alert("提交失败，请稍后重试");
-  } finally {
-    loading.value = false;
-  }
-};
+// 邮箱暂不公开，轻咨询收口仅保留 GitHub 联系入口
+defineProps<{
+  profile: ProfileData
+}>()
 </script>
 
 <template>
-  <div class="h-full flex flex-col">
-    <h2 class="text-lg font-bold mb-4">合作咨询</h2>
-    <div class="flex-1 flex flex-col justify-center">
-      <div v-if="success" class="text-center py-8">
-        <div class="text-blue-600 font-bold mb-2 text-xl italic">Thanks!</div>
-        <p class="text-xs text-gray-500 font-medium tracking-tight">
-          我会尽快与您取得联系
-        </p>
+  <div class="h-full flex flex-col justify-between relative">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="inline-flex items-center gap-2">
+          <span
+            class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center"
+          >
+            <Sparkles class="w-4 h-4" />
+          </span>
+          <h2 class="text-base font-bold text-zinc-900">轻咨询</h2>
+        </div>
       </div>
-      <div v-else class="space-y-3">
-        <input
-          v-model="form.name"
-          placeholder="您的姓名"
-          class="w-full px-4 py-2 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-100 outline-none transition-all"
-        />
-        <input
-          v-model="form.contact"
-          placeholder="微信或邮箱"
-          class="w-full px-4 py-2 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-100 outline-none transition-all"
-        />
-        <textarea
-          v-model="form.content"
-          placeholder="需求简述"
-          rows="2"
-          class="w-full px-4 py-2 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-100 outline-none transition-all resize-none"
-        ></textarea>
-        <button
-          @click="handleSubmit"
-          :disabled="loading"
-          class="w-full py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-all flex items-center justify-center group"
-        >
-          <Send
-            class="w-4 h-4 mr-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-          />
-          {{ loading ? "发送中..." : "发送意向" }}
-        </button>
+
+      <p class="text-xs text-zinc-600 leading-relaxed mb-4">
+        聚焦 AI 研发工作流落地 / 复杂前端架构治理，欢迎通过 GitHub 联系交流。
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <div
+        class="px-3.5 py-3 rounded-xl bg-[#FAF8F5] border border-dashed border-zinc-300 text-xs text-zinc-600 leading-relaxed"
+      >
+        邮箱暂不公开，可通过 GitHub 主页了解项目动态并联系交流。
       </div>
+      <a
+        :href="profile.githubUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors"
+      >
+        <Github class="w-4 h-4" />
+        <span>前往 GitHub 联系</span>
+      </a>
     </div>
   </div>
 </template>

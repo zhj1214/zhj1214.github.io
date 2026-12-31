@@ -43,7 +43,7 @@ const route = useRoute()
             ]"
           >
             <BookOpen class="w-3.5 h-3.5" />
-            <span>个人经历</span>
+            <span>工程进化手记</span>
           </RouterLink>
         </nav>
       </div>
@@ -56,7 +56,7 @@ const route = useRoute()
 
     <!-- 页脚 -->
     <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 border-t border-zinc-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
-      <p>© 2026 Sunflower · AI 原生全栈工程师</p>
+      <p>© 2026 Sunflower · 资深前端架构师 / AI 原生研发工程化实践者</p>
       <p>纯静态构建 · Vue 3 + Vite + Tailwind CSS</p>
     </footer>
   </div>

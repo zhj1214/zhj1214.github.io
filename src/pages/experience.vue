@@ -20,8 +20,8 @@ type ViewMode = 'book' | 'timeline'
 
 const viewMode = ref<ViewMode>('book')
 const chapters = experienceBookData.chapters
-const totalSheets = chapters.length + 1 // 5 张实体书页：1 封面 + 4 跨页 + 1 封底
-const maxStep = totalSheets // step 范围：0(封面) .. 4(第4跨页) .. 5(封底)
+const totalSheets = chapters.length + 1 // 实体书页数 = 跨页数 + 1（封面所在页翻过后成为左页）
+const maxStep = totalSheets // step：0 封面，1..chapters.length 各跨页，maxStep 封底
 
 const currentStep = ref(0)
 const flipDirection = ref<'next' | 'prev'>('next')
@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
           <span>Sunflower Monograph</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
-          个人经历画册
+          {{ experienceBookData.cover.title }}
         </h1>
       </div>
 
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
               aria-hidden="true"
             ></div>
 
-            <!-- 5 张可翻转书页 -->
+            <!-- 可翻转书页，数量由章节数据驱动 -->
             <div
               v-for="sheetIndex in totalSheets"
               :key="sheetIndex - 1"
@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
               ]"
               :style="{ zIndex: getSheetZIndex(sheetIndex - 1) }"
             >
-              <!-- ===== 书页正面（右页：sheetIndex-1 === 0 为封面，1..4 为对应章节右页） ===== -->
+              <!-- ===== 书页正面（右页：sheetIndex-1 === 0 为封面，其余为对应章节右页） ===== -->
               <div
                 :class="[
                   'sheet-face sheet-front',
@@ -233,8 +233,9 @@ onBeforeUnmount(() => {
 
                     <div class="space-y-4">
                       <div class="w-10 h-0.5 bg-amber-400/80"></div>
-                      <h2 class="text-3xl font-bold text-white tracking-tight">
-                        {{ experienceBookData.cover.title }}
+                      <h2 class="text-[26px] font-bold text-white tracking-tight leading-snug">
+                        <span class="block">{{ experienceBookData.cover.title.split(' · ')[0] }} ·</span>
+                        <span class="block">{{ experienceBookData.cover.title.split(' · ')[1] }}</span>
                       </h2>
                       <p class="text-sm text-zinc-300 leading-relaxed">
                         {{ experienceBookData.cover.subtitle }}
@@ -286,7 +287,7 @@ onBeforeUnmount(() => {
                 </template>
               </div>
 
-              <!-- ===== 书页背面（左页：0..3 为章节左页，4 为封底） ===== -->
+              <!-- ===== 书页背面（左页：非末页为章节左页，末页为封底） ===== -->
               <div
                 :class="[
                   'sheet-face sheet-back',
@@ -448,8 +449,9 @@ onBeforeUnmount(() => {
 
               <div class="space-y-3 my-8">
                 <div class="w-10 h-0.5 bg-amber-400"></div>
-                <h2 class="text-2xl font-bold tracking-tight">
-                  {{ experienceBookData.cover.title }}
+                <h2 class="text-2xl font-bold tracking-tight leading-snug">
+                  <span class="block">{{ experienceBookData.cover.title.split(' · ')[0] }} ·</span>
+                  <span class="block">{{ experienceBookData.cover.title.split(' · ')[1] }}</span>
                 </h2>
                 <p class="text-sm text-zinc-300 leading-relaxed">
                   {{ experienceBookData.cover.subtitle }}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDownRight, Github, Mail, MapPin } from 'lucide-vue-next'
+import { ArrowDownRight, Github, MapPin } from 'lucide-vue-next'
 import SunflowerEmblem from './SunflowerEmblem.vue'
 import type { ProfileData } from '@/data/profile'
 
@@ -33,6 +33,9 @@ defineEmits<{
             <p class="text-sm text-amber-700 font-semibold mt-1">
               {{ profile.tagline }}
             </p>
+            <p class="text-xs text-zinc-500 font-medium mt-1">
+              {{ profile.years }}
+            </p>
           </div>
         </div>
       </div>
@@ -65,15 +68,6 @@ defineEmits<{
         >
           <Github class="w-4 h-4" />
           <span>GitHub</span>
-        </a>
-        <a
-          v-if="profile.email"
-          :href="'mailto:' + profile.email"
-          aria-label="通过邮件联系 Sunflower"
-          class="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 text-xs font-medium rounded-xl transition-colors"
-        >
-          <Mail class="w-4 h-4" />
-          <span>邮件联系</span>
         </a>
         <span
           class="hidden sm:inline-flex items-center gap-1 text-xs text-zinc-400 ml-1"

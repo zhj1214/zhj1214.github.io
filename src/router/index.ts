@@ -10,7 +10,7 @@ const router = createRouter({
       name: 'home',
       component: HomePage,
       meta: {
-        title: 'Sunflower | AI 原生全栈工程师 · Go / Vue / 多 Agent 工程化',
+        title: 'Sunflower · 资深前端架构师 / AI 原生研发工程化实践者',
       },
     },
     {
@@ -18,7 +18,7 @@ const router = createRouter({
       name: 'experience',
       component: ExperiencePage,
       meta: {
-        title: '个人经历画册 | Sunflower',
+        title: '工程进化手记 | Sunflower',
       },
     },
     {
